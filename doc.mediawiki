@@ -81,3 +81,9 @@ Anonymous functions:
 <pre>
 @lambda args: do things here
 </pre>
+===Pointers===
+To define a pointer:
+<pre>
+let *ptr_name = &var; # Sets the pointer to the variable's memory address.
+*ptr_name = new_value; # Corresponds to var = new_value;
+</pre>
