@@ -1,0 +1,30 @@
+'''Vela''' is a programming language I made.
+==main(), variables, I/O==
+===main()===
+main() is where the execution starts.
+<pre>
+@import io
+@func main()
+    io.writeln("Helloo, World!");
+</pre>
+===Variables===
+To define variables, there are 2 ways:
+Using <code>let</code>, the variable's value can be overwritten:
+<pre>
+@import io
+@func main()
+    let var_name = var_value;
+</pre>
+To overwrite a variable:
+<pre>
+@import io
+@func main()
+    let var_name = var_value;
+    var_name = new_value;
+</pre>
+Using <code>const</code>, the variable's value can't be overwritten:
+<pre>
+@import io
+@func main()
+    const var_name = var_value;
+</pre>
