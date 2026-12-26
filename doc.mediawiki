@@ -28,3 +28,46 @@ Using <code>const</code>, the variable's value can't be overwritten:
 @func main()
     const var_name = var_value;
 </pre>
+===I/O===
+For I/O, use this at the beginning:
+<pre>
+@import io
+</pre>
+There are 3 commands:
+<pre>
+io.readln() # Reads from the user input.
+io.writeln() # Outputs to stdout without a newline.
+io.errln() # Outputs to stderr without a newline.
+</pre>
+==Flow control - if-else, loops, gotos==
+===If-else===
+There are 3 types of if-else:
+<pre>
+@if condition
+    # code
+
+@if condition1
+    # code
+@elif condition2
+    # code
+...
+@else
+    # code
+
+code @if condition @else code
+(var_name = value1 @if condition @else value2 for assigning to variables)
+</pre>
+===Loops===
+====For loops====
+A for loop has a basic structure:
+<pre>
+@for element in container
+    # code
+</pre>
+The container must be an iterable. It can be: a range, a string, an array, a dictionary, a <i>pure iterable</i>
+====While loops====
+While loops are also easy:
+<pre>
+@while condition
+    # code
+</pre>
