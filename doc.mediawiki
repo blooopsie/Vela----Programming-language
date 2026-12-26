@@ -71,3 +71,13 @@ While loops are also easy:
 @while condition
     # code
 </pre>
+===Functions===
+To define a function:
+<pre>
+@func func(args)
+    # code
+</pre>
+Anonymous functions:
+<pre>
+@lambda args: do things here
+</pre>
