@@ -5,6 +5,8 @@
 |-
 | () || Parentheses
 |-
+| ++, -- || Prefix and suffix increment/decrement
+|-
 | ** || Exponentiation
 |-
 | +x, -x, ~x || Unary plus, unary minus, and bitwise NOT
@@ -27,7 +29,7 @@
 |-
 | && || AND
 |-
-| || || OR
+| &#124;&#124; || OR
 |}
 Operators at the same level are evaluated from left to right.
 ==main(), variables, I/O==
