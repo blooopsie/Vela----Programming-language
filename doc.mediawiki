@@ -1,4 +1,5 @@
 '''Vela''' is a programming language I made.
+=Syntax=
 ==Operators and their precedence==
 {| class="wikitable"
 ! Operator !! Description
@@ -11,7 +12,7 @@
 |-
 | +x, -x, ~x || Unary plus, unary minus, and bitwise NOT
 |-
-| &#42;, /, % || Multiplication, division, and modulus
+| &#42;, /, //, % || Multiplication, division, floor division, and modulus
 |-
 | +, - || Addition and subtraction
 |-
@@ -23,13 +24,15 @@
 |-
 | &#124; || Bitwise OR
 |-
-| >, <, ==, !=, >=, <=, in, is || Comparison, identity, and membership operators
+| >, <, ==, !=, >=, <=, in, is || Comparison, identity, and membership operators (== is already strict equality, != is already strict inequality)
 |-
 | ! || Logical NOT
 |-
-| && || AND
+| && || Logical AND
 |-
-| &#124;&#124; || OR
+| &#124;&#124; || Logical OR
+|-
+| ?: || Ternary operator
 |}
 Operators at the same level are evaluated from left to right.
 ==main(), variables, I/O==
@@ -61,6 +64,7 @@ Using <code>const</code>, the variable's value can't be overwritten:
 @func main()
     const var_name = var_value;
 </pre>
+Variables can be defined and overwritten inside commands.
 ===I/O===
 For I/O, use this at the beginning:
 <pre>
@@ -104,19 +108,143 @@ While loops are also easy:
 @while condition
     # code
 </pre>
-===Functions===
+====Do-while====
+Do-while loops do the inside content once without checking the condition, then act like a while loop.
+<pre>
+@dowhile condition
+    # code
+</pre>
+====Gotos====
+Gotos jump to a label.
+<pre>
+::label::
+@jump label;
+</pre>
+==Functions==
 To define a function:
 <pre>
 @func func(args)
     # code
 </pre>
+To return something:
+<pre>
+@func func(args)
+    # code
+    @return thing;
+</pre>
 Anonymous functions:
 <pre>
 @lambda args: do things here
 </pre>
-===Pointers===
+==Pointers==
 To define a pointer:
 <pre>
 let *ptr_name = &var; # Sets the pointer to the variable's memory address.
 *ptr_name = new_value; # Corresponds to var = new_value;
+</pre>
+File pointers are <b>not</b> supported.
+==Typecasting ans types==
+For typecasting, use this at the beginning of the code:
+<pre>
+@import type
+Functions:
+<pre>
+type.int(thing) # Turns thing into integer.
+type.float(thing) # Turns thing into float.
+type.str(thing) # Turns thing into string.
+type.type(thing) # Returns <class: 'type'> (type is the argument's type)
+</pre>
+==Working with arrays==
+Arrays are essential in Vela. They are written as [a, b, c, ...]. (Vela is 0-indexed.)
+Indexing:
+<pre>
+array[n] # Indexing. Slicing and steps are also supported. This command is compatible with all iterables.
+array.len # Length of an iterable.
+</pre>
+Functions with arrays:
+{|class=wikitable
+! Function !! Definition
+|-
+| arrayname.push(element) || Push element into array.
+|-
+| arrayname.pop(index) || Pop and return array[index]. This changes the original array.
+|}
+==Working with strings==
+To use the functions below, write this at the start of the program:
+<pre>
+@import string
+</pre>
+The functions are:
+<pre>
+string.replace(string, thing1, thing2, n) # Replace the first n occurrences of thing1 in string with thing2.
+string.replace(string, thing1, thing2) # Replace all occurrences of thing1 in string with thing2.
+</pre>
+Escape sequences:
+<pre>
+\t Tab.
+\n Newline.
+\" Double quote.
+</pre>
+==Macros==
+To define a macro:
+<pre>
+@define thing something
+</pre>
+There are two types.
+===Object-like macros===
+They act like a constant.
+<pre>
+@define PI 3.1415926
+@define MAX_SIZE 10000
+</pre>
+===Function-like macros===
+They act like a function.
+<pre>
+@define SQUARE(x) (x) * (x)
+@define COL(x) (x) % 2 == 0 ? x // 2 : x * 3 + 1
+</pre>
+=Programs=
+==Hello, World!==
+<pre>
+@import io
+@func main()
+    io.writeln("Hello, World!");
+</pre>
+==CT interpreter==
+<pre>
+@import io
+@import string
+@func trim(str)
+    @return string.replace(string.replace(string.replace(str, " ", ""), "\t", ""), "\n", "");
+@func count(arr, elem)
+    @let t = 0;
+    @for x in arr
+        @if x == elem
+            t += 1;
+    return t;
+@func oneType(arr, elem)
+    @return count(arr, elem) == arr.len;
+@func firstdigit(x)
+    @for p in x
+        @if p in "0123456789"
+            @return p;
+@func isdigit(str)
+    @let arr = [];
+    @for p in str
+        arr.push(p in "0123456789");
+    @return oneType(arr, elem);
+@func ct(d, cmd)
+    @if cmd == ";"
+        @return string.replace(d, firstdigit(d), " ", 1);
+    @elif isdigit(cmd) && firstdigit(d) == "1"
+        @return d + cmd;
+    @else
+        @return d;
+@func main()
+    @let prog = io.readln("Program: ");
+    @let data = io.readln("Data-string: ");
+    @let t = 0;
+    @while trim(data) != ""
+        io.writeln((data = ct(data, prog[t % prog.len])) + "\n");
+        t += 1;
 </pre>
