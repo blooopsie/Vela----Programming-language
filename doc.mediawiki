@@ -1,4 +1,35 @@
 '''Vela''' is a programming language I made.
+==Operators and their precedence==
+{| class="wikitable"
+! Operator !! Description
+|-
+| () || Parentheses
+|-
+| ** || Exponentiation
+|-
+| +x, -x, ~x || Unary plus, unary minus, and bitwise NOT
+|-
+| *, /, % || Multiplication, division, and modulus
+|-
+| +, - || Addition and subtraction
+|-
+| >>, << || Bitwise left and right shifts
+|-
+| &amp; || Bitwise AND
+|-
+| ^ || Bitwise XOR
+|-
+| &#124; || Bitwise OR
+|-
+| >, <, ==, !=, >=, <=, in, is || Comparison, identity, and membership operators
+|-
+| ! || Logical NOT
+|-
+| && || AND
+|-
+| || || OR
+|}
+Operators at the same level are evaluated from left to right.
 ==main(), variables, I/O==
 ===main()===
 main() is where the execution starts.
