@@ -7,11 +7,11 @@
 |-
 | ++, -- || Prefix and suffix increment/decrement
 |-
-| ** || Exponentiation
+| &#42;&#42; || Exponentiation
 |-
 | +x, -x, ~x || Unary plus, unary minus, and bitwise NOT
 |-
-| *, /, % || Multiplication, division, and modulus
+| &#42;, /, % || Multiplication, division, and modulus
 |-
 | +, - || Addition and subtraction
 |-
