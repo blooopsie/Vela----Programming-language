@@ -153,7 +153,9 @@ type.int(thing) # Turns thing into integer.
 type.float(thing) # Turns thing into float.
 type.str(thing) # Turns thing into string.
 type.type(thing) # Returns <class: 'type'> (type is the argument's type)
+type.isstype(thing, type) # Checks if thing has a specific type. (type as <class: 'type'> (a string))
 </pre>
+
 ==Working with arrays==
 Arrays are essential in Vela. They are written as [a, b, c, ...]. (Vela is 0-indexed.)
 Indexing:
